@@ -1,0 +1,19 @@
+[
+    {
+        "prompt": "By default the happywan model makes one 5-second 16:9 video at 720p."
+    },
+    {
+        "model": "wan3.0",
+        "prompt": "a red paper boat drifts down a rainy city street at night, neon reflections, soft rain sounds",
+        "duration": 8,
+        "resolution": "720p",
+        "ratio": "16:9",
+        "audio": true
+    },
+    {
+        "model": "happyhorse1.1",
+        "prompt": "a horse gallops across a misty meadow at dawn",
+        "ratio": "4:5",
+        "duration": 5
+    }
+]

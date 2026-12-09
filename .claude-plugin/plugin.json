@@ -1,0 +1,29 @@
+{
+  "name": "happywan",
+  "displayName": "HappyWan (useapi.net)",
+  "description": "Hosted HappyWan MCP server by useapi.net (9 tools): make HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from a prompt, frames or reference media, edit videos and upload media, on your own HappyWan accounts. Third-party paid service, not affiliated with HappyWan, Alibaba or Sleepless Horizon Technology.",
+  "author": {
+    "name": "useapi.net",
+    "url": "https://useapi.net"
+  },
+  "homepage": "https://useapi.net/docs/api-happywan-v1/mcp",
+  "repository": "https://github.com/useapi/happywan-api",
+  "license": "MIT",
+  "keywords": [
+    "happywan",
+    "wan",
+    "happy-horse",
+    "video",
+    "mcp",
+    "useapi"
+  ],
+  "mcpServers": {
+    "useapi-happywan": {
+      "type": "http",
+      "url": "https://api.useapi.net/v1/happywan/mcp",
+      "headers": {
+        "Authorization": "Bearer ${USEAPI_TOKEN}"
+      }
+    }
+  }
+}

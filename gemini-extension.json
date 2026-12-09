@@ -1,0 +1,22 @@
+{
+  "name": "useapi-happywan",
+  "version": "1.0.0",
+  "description": "Hosted HappyWan MCP server by useapi.net (9 tools): make HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from a prompt, frames or reference media, edit videos and upload media, on your own HappyWan accounts. Third-party paid service, not affiliated with HappyWan, Alibaba or Sleepless Horizon Technology.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "useapi.net API token",
+      "description": "Your useapi.net API token, from https://useapi.net/docs/start-here/setup-useapi",
+      "envVar": "USEAPI_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "useapi-happywan": {
+      "httpUrl": "https://api.useapi.net/v1/happywan/mcp",
+      "headers": {
+        "Authorization": "Bearer ${USEAPI_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+node_modules
+.vscode
+.env
+
+# Downloaded / generated media (results + local input files you supply)
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.wav
+
+# Run logs / scratch, Python caches
+result.json
+_*.*
+__pycache__/

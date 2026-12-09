@@ -1,0 +1,9 @@
+{
+  "name": "happywan-api",
+  "version": "1.0.0",
+  "description": "Runnable Node.js and Python examples for the HappyWan API by useapi.net: HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from prompts, frames and reference media, and video edits.",
+  "author": "useapi.net",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://useapi.net/docs/api-happywan-v1"
+}

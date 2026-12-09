@@ -1,0 +1,23 @@
+{
+  "name": "useapi-happywan",
+  "description": "useapi.net HappyWan plugin for Claude Code: the hosted MCP server.",
+  "owner": {
+    "name": "useapi.net",
+    "url": "https://useapi.net"
+  },
+  "plugins": [
+    {
+      "name": "happywan",
+      "source": "./",
+      "description": "Hosted HappyWan MCP server by useapi.net (9 tools): make HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from a prompt, frames or reference media, edit videos and upload media, on your own HappyWan accounts. Third-party paid service, not affiliated with HappyWan, Alibaba or Sleepless Horizon Technology.",
+      "category": "media",
+      "tags": [
+        "happywan",
+        "wan",
+        "happy-horse",
+        "video",
+        "mcp"
+      ]
+    }
+  ]
+}
