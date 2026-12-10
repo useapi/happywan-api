@@ -26,6 +26,8 @@ Edit `prompts.json` to queue your own prompts. Every supported parameter is docu
 
 ## MCP server
 
+[![HappyWan MCP connector](https://glama.ai/mcp/connectors/net.useapi/happywan/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/happywan)
+
 useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for HappyWan, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can make videos on your HappyWan account. It has 9 tools: make a video from a prompt, frames or reference media, edit a video, upload media, list the account's videos and jobs, and read, tune or remove your connected accounts. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/happywan/mcp`
