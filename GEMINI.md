@@ -1,6 +1,6 @@
 # HappyWan via useapi.net
 
-This extension connects the hosted useapi.net HappyWan MCP server (`useapi-happywan`, 9 tools). The tools make HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from a prompt, from a first and last frame or from reference images, videos and audio, edit videos and upload media, on the user's own HappyWan accounts.
+This extension connects the hosted useapi.net HappyWan MCP server (`useapi-happywan`, 9 tools). The tools make HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 videos from a prompt, from a start and end picture or from reference images, videos and audio, edit videos and upload media, on the user's own HappyWan accounts.
 
 - Endpoint: https://api.useapi.net/v1/happywan/mcp (Streamable HTTP), authorized with the user's useapi.net API token in `USEAPI_TOKEN`.
 - Before the tools work, the user needs a useapi.net API token (https://useapi.net/docs/start-here/setup-useapi) and an account connected at https://useapi.net/docs/start-here/setup-happywan.

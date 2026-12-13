@@ -10,6 +10,7 @@ Standard library only.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -24,9 +25,9 @@ MIME = {
     '.bmp': 'image/bmp', '.tif': 'image/tiff', '.tiff': 'image/tiff', '.heic': 'image/heic', '.heif': 'image/heif',
     '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.mp3': 'audio/mpeg', '.wav': 'audio/wav',
 }
-# Fields that take media ids from POST /assets. A local file path in prompts.json is uploaded first.
-SINGLE = ['firstFrame', 'lastFrame', 'sourceVideo']
-LISTS = ['referenceImages', 'referenceVideos', 'referenceAudios']
+# Fields that take an assetId from POST /assets: image_1, video_1, audio_1 and so on, startImage and endImage.
+# A local file path in prompts.json is uploaded first.
+FILE_FIELD = re.compile(r'^(image|video|audio)_\d+$|^(startImage|endImage)$')
 
 if len(sys.argv) < 2:
     sys.exit('Usage: python3 ./happywan.py <API_TOKEN> [EMAIL] [PROMPTS_FILE]')
@@ -48,8 +49,13 @@ def call(method, url, body=None, content_type=None):
         return e.code, json.loads(e.read() or b'{}')
 
 
+def refused(what, status, body):
+    """The API's own text for a refused request (402, 412, 429 and the others)."""
+    return f'{what}: {status} {body.get("error") or json.dumps(body)}'
+
+
 def upload(path, email):
-    """An upload belongs to one HappyWan account, so every upload and the video that uses them go to the same account."""
+    """An upload belongs to one HappyWan account. The first upload picks it, and its answer's email goes to the next uploads."""
     mime = MIME.get(os.path.splitext(path)[1].lower())
     if not mime:
         raise RuntimeError(f'{path}: unknown file type, use one of {" ".join(MIME)}')
@@ -59,15 +65,17 @@ def upload(path, email):
     with open(path, 'rb') as f:
         status, body = call('POST', f'{API}/assets?{urllib.parse.urlencode(query)}', f.read(), mime)
     if status >= 300:
-        raise RuntimeError(f'POST /assets {path}: {status} {json.dumps(body)}')
+        raise RuntimeError(refused(f'POST /assets {path}', status, body))
     print(f'  uploaded {path} -> assetId {body["assetId"]} on {body["email"]}')
     return body
 
 
 def prepare(item, base_dir):
-    """Replace local file paths with asset ids."""
+    """Replace local file paths with assetIds. The account comes from the ids, so email is sent only when you give one."""
     body = dict(item)
-    email = body.get('email') or EMAIL_ARG
+    if EMAIL_ARG and not body.get('email'):
+        body['email'] = EMAIL_ARG
+    email = body.get('email')
 
     def to_id(value):
         nonlocal email
@@ -78,14 +86,9 @@ def prepare(item, base_dir):
         email = asset['email']
         return asset['assetId']
 
-    for key in SINGLE:
-        if isinstance(body.get(key), str):
+    for key in list(body):
+        if FILE_FIELD.match(key) and isinstance(body[key], str):
             body[key] = to_id(body[key])
-    for key in LISTS:
-        if isinstance(body.get(key), list):
-            body[key] = [to_id(v) for v in body[key]]
-    if email:
-        body['email'] = email
     return body
 
 
@@ -95,11 +98,11 @@ def submit(body):
     for attempt in range(1, 21):
         status, job = call('POST', f'{API}/jobs/video', data, 'application/json')
         if status == 429 and attempt < 20:
-            print(f'  429, every account is busy: waiting {POLL_SECONDS} s ({attempt})')
+            print(f'  {job.get("error") or 429}: waiting {POLL_SECONDS} s ({attempt})')
             time.sleep(POLL_SECONDS)
             continue
         if status >= 300:
-            raise RuntimeError(f'POST /jobs/video: {status} {json.dumps(job)}')
+            raise RuntimeError(refused('POST /jobs/video', status, job))
         return job
 
 
@@ -107,7 +110,7 @@ def poll(jobid):
     while True:
         status, job = call('GET', f'{API}/jobs/{urllib.parse.quote(jobid, safe="")}')
         if status >= 300:
-            raise RuntimeError(f'GET /jobs: {status} {json.dumps(job)}')
+            raise RuntimeError(refused('GET /jobs', status, job))
         if job['status'] in ('completed', 'failed'):
             return job
         time.sleep(POLL_SECONDS)
@@ -133,12 +136,11 @@ def main():
     for i, jobid in jobs:
         job = poll(jobid)
         if job['status'] == 'failed':
-            err = job.get('error') or {}
-            print(f'#{i + 1} failed: {err.get("code")} {err.get("message")}', file=sys.stderr)
+            print(f'#{i + 1} failed: {job.get("error")} (code {job.get("code")}, happywanStatus {job.get("happywanStatus")})', file=sys.stderr)
             continue
-        for n, out in enumerate(job['result']['outputs']):
+        for n, out in enumerate(job['result']['assets']):
             file = os.path.join(base_dir, f'happywan-{i + 1}-{n + 1}.mp4')
-            urllib.request.urlretrieve(out['resultVideoUrl'], file)
+            urllib.request.urlretrieve(out['videoUrl'], file)
             print(f'#{i + 1} done: {file}')
         for w in job.get('warnings') or []:
             print(f'#{i + 1} warning: {w}')

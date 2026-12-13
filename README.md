@@ -1,6 +1,6 @@
 # HappyWan API examples (useapi.net)
 
-Runnable Node.js and Python examples for the [HappyWan API](https://useapi.net/docs/api-happywan-v1?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api). Make videos with sound on HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 through a REST API that runs on your [HappyWan subscription](https://www.happywan.com/subscription) for [HappyWan](https://www.happywan.com) by Alibaba: Free, Standard $12, Pro $36 or Ultra $72 a month (as of December 2026). A video starts from a prompt, from a first and last frame, or from reference images, videos and audio, and the API can edit a video too.
+Runnable Node.js and Python examples for the [HappyWan API](https://useapi.net/docs/api-happywan-v1?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api). Make videos with sound on HappyWan, HappyWan Prime, Wan 3.0 and Happy Horse 1.1 through a REST API that runs on your [HappyWan subscription](https://www.happywan.com/subscription) for [HappyWan](https://www.happywan.com) by Alibaba: Free, Standard $12, Pro $36 or Ultra $72 a month (as of December 2026). A video starts from a prompt, from a start and end picture, or from reference images, videos and audio, and the API can edit a video too.
 
 HappyWan, the default model, costs $0.072 a second at 720p on Ultra. Alibaba's own HappyWan API on Model Studio charges $0.10 a second at 720p (as of December 2026). Every model and plan is on the [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api#services=happywan) page.
 
@@ -8,7 +8,7 @@ Each example ships JavaScript and Python implementations (`.mjs` and `.py`) driv
 
 | Example | What it does | Tutorial | Tutorial date |
 |---|---|---|---|
-| [`video/`](./video) | Batch-generate **HappyWan**, **HappyWan Prime**, **Wan 3.0** and **Happy Horse 1.1** videos: from a prompt, from a first and last frame, from reference images, videos and audio, or by editing a video. Local files named in `prompts.json` are uploaded for you | [How to Generate AI Videos with the HappyWan API](https://useapi.net/docs/articles/happywan-api?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api) | December 9, 2026 |
+| [`video/`](./video) | Batch-generate **HappyWan**, **HappyWan Prime**, **Wan 3.0** and **Happy Horse 1.1** videos: from a prompt, from a start and end picture, from reference images, videos and audio, or by editing a video. Local files named in `prompts.json` are uploaded for you | [How to Generate AI Videos with the HappyWan API](https://useapi.net/docs/articles/happywan-api?utm_source=github.com&utm_medium=referral&utm_campaign=happywan-api) | December 9, 2026 |
 
 Swap the person or the product in a video you filmed, or restyle it with a prompt: [How to Swap a Person or Product in Your Own Video with AI](https://useapi.net/docs/articles/swap-person-or-product-in-video-api) runs the same clip through Google Flow, HappyWan, Kling and PixVerse, with the price of an 8-second edit and curl for each.
 
